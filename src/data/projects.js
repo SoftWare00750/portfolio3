@@ -80,7 +80,7 @@ const projects = [
   {
     id: "proj-9a",
     title: "Food Recipe Discovery Site, Dishcovery",
-    desc: "Discover new recipes and track your favorite meals with this intuitive mobile app",
+    desc: "Discover new recipes and favorite meals with this app",
     tech: ["React.js", "CSS", "node.js"],
     image: "/assets/dishcovery1.png",
     link: "https://dishcovery-cmbl.vercel.app/",
