@@ -100,7 +100,7 @@ const projects = [
     id: "proj-9c",
     title: "Garage Website",
     desc: "View different Cars, and see information about them.",
-    tech: ["React.js", "Css", "Html"],
+    tech: ["React.js", "Css",],
     image: "/assets/mygarage.png",
     link: "https://mygarage-ten.vercel.app/",
   },
