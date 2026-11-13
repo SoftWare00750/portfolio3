@@ -25,24 +25,23 @@ export default function Navbar({ loaded, theme, toggleTheme }) {
   const scrollToSection = (sectionId) => {
     setOpen(false);
 
-    setTimeout(() => {
-      const section = document.getElementById(sectionId);
-      if (!section) return;
+    const section = document.getElementById(sectionId);
+    if (!section) return;
 
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+    // One single scroll, calculated from the section's absolute position.
+    // (Previously scrollIntoView() and a second, offset scrollTo() fought
+    // each other mid-animation, so the page landed in the wrong place.)
+    const header = document.querySelector(".navbar");
+    const navbarHeight = header ? header.offsetHeight : 90;
 
-      setTimeout(() => {
-        const navbarHeight = 90;
-        const currentScroll = window.pageYOffset;
-        window.scrollTo({
-          top: currentScroll - navbarHeight,
-          behavior: "smooth",
-        });
-      }, 100);
-    }, 150);
+    const top =
+      sectionId === "home"
+        ? 0
+        : section.getBoundingClientRect().top +
+          window.pageYOffset -
+          navbarHeight;
+
+    window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
   };
 
   const toggleMenu = () => setOpen((prev) => !prev);
