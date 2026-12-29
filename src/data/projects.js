@@ -15,13 +15,21 @@ const projects = [
     image: "/assets/ecommerce.png",
     link: "https://e-commercesite1.vercel.app/",
   },
-    {
-    id: "proj-3",
+   {
+    id: "proj-2a",
     title: "Zobo.Co",
     desc: "Order and drink your Zobo cold",
     tech: ["React.js", "Express.js", "PostgreSQL"],
     image: "/assets/zobo.png",
     link: "https://zobo-react.vercel.app/",
+  },
+  {
+    id: "proj-3",
+    title: "Maglo Finance Web Application",
+    desc: "Manage your finances, monitor your profits and create invoices for items.",
+    tech: ["Next.js", "Express.js", "PostgreSQL"],
+    image: "/assets/maglo.png",
+    link: "https://maglo-three.vercel.app/",
   },
   {
     id: "proj-4",
