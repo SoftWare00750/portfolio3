@@ -89,8 +89,8 @@ export const useScrollAnimation = (ready = true) => {
     const sectionTitles = document.querySelectorAll(".section-title");
     sectionTitles.forEach((title) => standardObserver.observe(title));
 
-    const projectsGrid = document.querySelector(".projects-grid");
-    if (projectsGrid) standardObserver.observe(projectsGrid);
+    const projectsGrids = document.querySelectorAll(".projects-grid");
+    projectsGrids.forEach((grid) => standardObserver.observe(grid));
 
     const aboutGrid = document.querySelector(".about-grid");
     if (aboutGrid) standardObserver.observe(aboutGrid);

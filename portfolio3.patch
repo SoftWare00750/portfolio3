@@ -1,0 +1,127 @@
+diff --git a/public/assets/latest-project-mockup.svg b/public/assets/latest-project-mockup.svg
+new file mode 100644
+index 0000000..b80b90a
+--- /dev/null
++++ b/public/assets/latest-project-mockup.svg
+@@ -0,0 +1,10 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
++  <rect width="1280" height="720" fill="#0f172a"/>
++  <rect x="160" y="90" width="960" height="540" rx="18" fill="#1e293b"/>
++  <circle cx="198" cy="126" r="9" fill="#64748b"/>
++  <circle cx="228" cy="126" r="9" fill="#64748b"/>
++  <circle cx="258" cy="126" r="9" fill="#64748b"/>
++  <rect x="160" y="160" width="960" height="2" fill="#334155"/>
++  <text x="640" y="385" fill="#e2e8f0" font-family="sans-serif" font-size="52" text-anchor="middle">Latest project</text>
++  <text x="640" y="440" fill="#94a3b8" font-family="sans-serif" font-size="28" text-anchor="middle">Screenshot goes here</text>
++</svg>
+diff --git a/src/App.css b/src/App.css
+index 126a6a7..367f047 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -1113,4 +1113,27 @@ a:focus-visible {
+     animation-iteration-count: 1 !important;
+     transition-duration: 0.001ms !important;
+   }
+-}
+\ No newline at end of file
++}
++
++/* ===== LATEST PROJECT ===== */
++.latest-project {
++  margin-bottom: clamp(3rem, 6vw, 5rem);
++}
++
++.latest-heading {
++  margin: 0;
++  color: var(--white);
++  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
++  text-align: center;
++}
++
++.projects-grid.latest-grid {
++  grid-template-columns: minmax(0, 720px);
++  justify-content: center;
++}
++
++@media (min-width: 769px) {
++  .latest-grid .project-card {
++    aspect-ratio: 16 / 9;
++  }
++}
+diff --git a/src/components/Projects.js b/src/components/Projects.js
+index 76c35b4..fab1cd5 100644
+--- a/src/components/Projects.js
++++ b/src/components/Projects.js
+@@ -1,5 +1,5 @@
+ import React from "react";
+-import projects from "../data/projects";
++import projects, { latestProject } from "../data/projects";
+ 
+ export default function Projects() {
+   return (
+@@ -8,6 +8,31 @@ export default function Projects() {
+         <h2 id="project-title" className="section-title">
+           Featured Projects
+         </h2>
++
++        {/* ── LATEST PROJECT ── */}
++        <div className="latest-project">
++          <h3 className="latest-heading">Latest Project</h3>
++          <div className="projects-grid latest-grid">
++            <div className="project-card">
++              <div className="project-media">
++                <img src={latestProject.image} alt={latestProject.title} />
++              </div>
++              <div className="project-box">
++                <div className="project-body">
++                  <h3>{latestProject.title}</h3>
++                  <p>{latestProject.desc}</p>
++                  <div className="tech-list">
++                    {latestProject.tech.map((t) => <span key={t} className="tech">{t}</span>)}
++                  </div>
++                  <button className="link-button" onClick={() => window.open(latestProject.link, "_blank", "noopener,noreferrer")}>
++                    View Site
++                  </button>
++                </div>
++              </div>
++            </div>
++          </div>
++        </div>
++
+         <div className="projects-grid">
+           {projects.map((p) => (
+             <div key={p.id} className="project-card">
+diff --git a/src/data/projects.js b/src/data/projects.js
+index a91d87c..16b6aff 100644
+--- a/src/data/projects.js
++++ b/src/data/projects.js
+@@ -1,3 +1,14 @@
++// ===== LATEST PROJECT =====
++// Edit these values to show your newest work at the top of the section.
++// For your own screenshot, add it to public/assets and update "image".
++export const latestProject = {
++  title: "Your Latest Project",
++  desc: "A short description of what the project does.",
++  tech: ["React.js", "Node.js", "PostgreSQL"],
++  image: "/assets/latest-project-mockup.svg",
++  link: "https://example.com",
++};
++
+ const projects = [
+   {
+     id: "proj-1",
+diff --git a/src/hooks/useScrollAnimation.js b/src/hooks/useScrollAnimation.js
+index b7965d6..f82ff95 100644
+--- a/src/hooks/useScrollAnimation.js
++++ b/src/hooks/useScrollAnimation.js
+@@ -89,8 +89,8 @@ export const useScrollAnimation = (ready = true) => {
+     const sectionTitles = document.querySelectorAll(".section-title");
+     sectionTitles.forEach((title) => standardObserver.observe(title));
+ 
+-    const projectsGrid = document.querySelector(".projects-grid");
+-    if (projectsGrid) standardObserver.observe(projectsGrid);
++    const projectsGrids = document.querySelectorAll(".projects-grid");
++    projectsGrids.forEach((grid) => standardObserver.observe(grid));
+ 
+     const aboutGrid = document.querySelector(".about-grid");
+     if (aboutGrid) standardObserver.observe(aboutGrid);

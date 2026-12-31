@@ -1114,3 +1114,26 @@ a:focus-visible {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ===== LATEST PROJECT ===== */
+.latest-project {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.latest-heading {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  text-align: center;
+}
+
+.projects-grid.latest-grid {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
+@media (min-width: 769px) {
+  .latest-grid .project-card {
+    aspect-ratio: 16 / 9;
+  }
+}
